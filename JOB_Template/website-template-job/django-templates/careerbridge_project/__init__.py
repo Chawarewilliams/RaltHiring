@@ -1,1 +1,0 @@
-"""CareerBridge Django project package."""
