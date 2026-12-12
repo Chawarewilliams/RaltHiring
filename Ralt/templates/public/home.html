@@ -1,5 +1,6 @@
 {% extends "base.html" %}
-{% block title %}Home — RaltHiring{% endblock %}
+{% load static %}
+{% block title %}Home — ralthiring{% endblock %}
 {% block body_page %}home{% endblock %}
 {% block content %}
 <!-- HERO -->
@@ -47,8 +48,7 @@
             <div class="script-text">Build a<br>Better Career
               <svg class="yl" viewBox="0 0 170 16" preserveAspectRatio="none"><path d="M3 11C50 3 120 3 167 8" stroke="#f6c23e" stroke-width="5" fill="none" stroke-linecap="round"></path></svg>
             </div>
-            <div class="person person-man"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Professional" onerror="this.remove()"></div>
-            <div class="person person-woman"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Professional" onerror="this.remove()"></div>
+            <div class="person hero-photo"><img src="{% static 'images/hero_image.jpeg' %}" alt="Professional" width="1100" height="1375"></div>
             <div class="float-chip" style="left:-10px;bottom:150px"><span class="ic" style="background:#e7efff;color:#1a6bf0"><i class="bi bi-briefcase-fill"></i></span><span>12,450+ Jobs<small>Open right now</small></span></div>
             <div class="float-chip" style="right:0;top:26px;animation-delay:1.4s"><span class="ic" style="background:#e2f8ea;color:#17834a"><i class="bi bi-patch-check-fill"></i></span><span>500+ Companies<small>Hiring actively</small></span></div>
           </div>
@@ -312,7 +312,7 @@
   <section class="section bg-cb-soft">
     <div class="container">
       <div class="sec-head">
-        <div><h2 class="sec-title"><i class="bi bi-graph-up-arrow flame"></i>Trending Jobs</h2><p class="sec-sub">Most applied roles on RaltHiring right now</p></div>
+        <div><h2 class="sec-title"><i class="bi bi-graph-up-arrow flame"></i>Trending Jobs</h2><p class="sec-sub">Most applied roles on ralthiring right now</p></div>
         <div class="nav nav-pills nav-pills-cb gap-1" id="trendTabs">
           <button class="nav-link active" data-action="trend-tab" data-tab="today">Today</button><button class="nav-link " data-action="trend-tab" data-tab="week">This Week</button><button class="nav-link " data-action="trend-tab" data-tab="month">This Month</button>
         </div>
@@ -598,7 +598,7 @@
             <div class="d-flex align-items-center gap-3"><span class="avatar avatar-md">VS<img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" onerror="this.remove()"></span><div><div class="fw-bold text-navy">Vikram Singh</div><div class="small text-muted-cb">Cloud Architect · <span class="text-cb fw-600">Placed at Wipro</span></div></div></div>
           </div></div><div class="col-lg-4"><div class="testi-card">
             <div class="stars mb-3"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
-            <p class="mb-4" style="font-size:15.5px">“RaltHiring connected me with healthcare recruiters within days of signing up.”</p>
+            <p class="mb-4" style="font-size:15.5px">“ralthiring connected me with healthcare recruiters within days of signing up.”</p>
             <div class="d-flex align-items-center gap-3"><span class="avatar avatar-md">DM<img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" onerror="this.remove()"></span><div><div class="fw-bold text-navy">Divya Menon</div><div class="small text-muted-cb">HR Business Partner · <span class="text-cb fw-600">Placed at Apollo</span></div></div></div>
           </div></div><div class="col-lg-4"><div class="testi-card">
             <div class="stars mb-3"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
