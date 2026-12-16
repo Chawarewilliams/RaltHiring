@@ -1,4 +1,5 @@
 {% extends "base_employer.html" %}
+{% load static %}
 {% block title %}Applicant Details — RaltHiring{% endblock %}
 {% block body_page %}employer-applicant-details{% endblock %}
 {% block content %}
@@ -6,7 +7,7 @@
   <div class="row g-3">
     <div class="col-lg-8">
       <div class="dash-card mb-3"><div class="body">
-        <div class="d-flex gap-3 align-items-start flex-wrap"><span class="avatar avatar-lg">RM<img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" onerror="this.remove()"></span><div class="flex-grow-1">
+        <div class="d-flex gap-3 align-items-start flex-wrap"><span class="avatar avatar-lg">RM<img src="{% static 'images/avatars/rohan-mehta.jpg' %}" alt="" onerror="this.remove()"></span><div class="flex-grow-1">
           <h5 class="fw-bold mb-1">Rohan Mehta</h5><div class="text-muted-cb small mb-2">Software Engineer at Persistent Systems</div>
           <div class="d-flex flex-wrap gap-3 small"><span><i class="bi bi-geo-alt text-cb me-1"></i>Pune</span><span><i class="bi bi-briefcase text-cb me-1"></i>3 years</span><span><i class="bi bi-mortarboard text-cb me-1"></i>B.Tech, COEP Pune</span></div>
           <div class="d-flex flex-wrap gap-2 mt-3"><span class="skill-chip">Java</span><span class="skill-chip">Spring Boot</span><span class="skill-chip">SQL</span><span class="skill-chip">Linux</span></div>
@@ -41,7 +42,7 @@
         </form>
       </div></div>
       <div class="dash-card mb-3"><div class="head"><h5>Candidate Rating</h5></div><div class="body"><div class="d-flex gap-2 fs-4" id="ratingStars"><i class="bi bi-star-fill text-warning" data-action="rate-applicant" data-id="ap1" data-rate="1" style="cursor:pointer"></i><i class="bi bi-star-fill text-warning" data-action="rate-applicant" data-id="ap1" data-rate="2" style="cursor:pointer"></i><i class="bi bi-star-fill text-warning" data-action="rate-applicant" data-id="ap1" data-rate="3" style="cursor:pointer"></i><i class="bi bi-star-fill text-warning" data-action="rate-applicant" data-id="ap1" data-rate="4" style="cursor:pointer"></i><i class="bi bi-star text-warning" data-action="rate-applicant" data-id="ap1" data-rate="5" style="cursor:pointer"></i></div><div class="small text-muted-cb mt-2">Applied for <b>System Engineer</b> · 2 hours ago</div></div></div>
-      <div class="dash-card"><div class="head"><h5>Other Applicants</h5></div><div class="body"><a href="{% url 'ralthiring:employer_applicant_details' %}" class="d-flex align-items-center gap-3 py-2 text-decoration-none"><span class="avatar avatar-sm">KV<img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" onerror="this.remove()"></span><div><div class="fw-600 text-navy small">Karan Verma</div><div class="small text-muted-cb">66% match</div></div></a><a href="{% url 'ralthiring:employer_applicant_details' %}" class="d-flex align-items-center gap-3 py-2 text-decoration-none"><span class="avatar avatar-sm">DM<img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" onerror="this.remove()"></span><div><div class="fw-600 text-navy small">Divya Menon</div><div class="small text-muted-cb">58% match</div></div></a></div></div>
+      <div class="dash-card"><div class="head"><h5>Other Applicants</h5></div><div class="body"><a href="{% url 'ralthiring:employer_applicant_details' %}" class="d-flex align-items-center gap-3 py-2 text-decoration-none"><span class="avatar avatar-sm">KV<img src="{% static 'images/avatars/karan-verma.jpg' %}" alt="" onerror="this.remove()"></span><div><div class="fw-600 text-navy small">Karan Verma</div><div class="small text-muted-cb">66% match</div></div></a><a href="{% url 'ralthiring:employer_applicant_details' %}" class="d-flex align-items-center gap-3 py-2 text-decoration-none"><span class="avatar avatar-sm">DM<img src="{% static 'images/avatars/divya-menon.jpg' %}" alt="" onerror="this.remove()"></span><div><div class="fw-600 text-navy small">Divya Menon</div><div class="small text-muted-cb">58% match</div></div></a></div></div>
     </div>
   </div>
 {% endblock %}

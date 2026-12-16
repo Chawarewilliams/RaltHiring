@@ -1,4 +1,5 @@
 {% extends "base_candidate.html" %}
+{% load static %}
 {% block title %}Edit Profile — RaltHiring{% endblock %}
 {% block body_page %}candidate-edit-profile{% endblock %}
 {% block content %}
@@ -44,7 +45,7 @@
       </div></div>
     </div>
     <div class="col-lg-4">
-      <div class="dash-card mb-3"><div class="head"><h5>Profile Photo</h5></div><div class="body text-center"><span class="avatar avatar-lg mx-auto mb-3 d-block">AS<img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" onerror="this.remove()"></span><input type="file" class="form-control form-control-cb" accept="image/*" id="photoInput"><div class="small text-muted-cb mt-2">JPG or PNG, max 2 MB</div></div></div>
+      <div class="dash-card mb-3"><div class="head"><h5>Profile Photo</h5></div><div class="body text-center"><span class="avatar avatar-lg mx-auto mb-3 d-block">AS<img src="{% static 'images/avatars/aarav-sharma.jpg' %}" alt="" onerror="this.remove()"></span><input type="file" class="form-control form-control-cb" accept="image/*" id="photoInput"><div class="small text-muted-cb mt-2">JPG or PNG, max 2 MB</div></div></div>
       <div class="dash-card mb-3"><div class="head"><h5>Job Preferences</h5></div><div class="body">
         <div class="mb-3"><label class="form-label">Preferred Roles</label><input class="form-control form-control-cb" name="pref_roles" value="Frontend Developer, Full Stack Developer"></div>
         <div class="mb-3"><label class="form-label">Preferred Locations</label><input class="form-control form-control-cb" name="pref_locs" value="Bengaluru, Pune, Remote"></div>

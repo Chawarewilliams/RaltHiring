@@ -1,3 +1,4 @@
+{% load static %}
 <div class="dash-topbar">
     <button class="btn-icon d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#dashSidebar"><i class="bi bi-list fs-5"></i></button>
     <div class="flex-grow-1 min-w-0"><div class="dash-title text-truncate">{{ dash_title|default:"Employer Dashboard" }}</div></div>
@@ -13,7 +14,7 @@
     <span class="notif-ico" style="background:#e7efff;color:#1856c9"><i class="bi bi-bell"></i></span>
     <span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">Job expiring soon</span><span class="d-block text-muted-cb" style="font-size:13px">Senior QA Engineer closes in 5 days.</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">Yesterday</span></span>
     </a></div></div></div>
-    <div class="dropdown"><button class="user-chip" data-bs-toggle="dropdown"><span class="avatar avatar-sm">PN<img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" onerror="this.remove()"></span><span class="d-none d-sm-inline">Priya Nair</span><i class="bi bi-chevron-down small"></i></button>
+    <div class="dropdown"><button class="user-chip" data-bs-toggle="dropdown"><span class="avatar avatar-sm">PN<img src="{% static 'images/avatars/priya-nair.jpg' %}" alt="" onerror="this.remove()"></span><span class="d-none d-sm-inline">Priya Nair</span><i class="bi bi-chevron-down small"></i></button>
       <ul class="dropdown-menu dropdown-menu-end cb-dropdown">
         <li class="px-3 py-2 border-bottom mb-1"><div class="fw-bold">Priya Nair</div><div class="small text-muted-cb">priya.nair@infosys-demo.com</div></li>
         <li><a class="dropdown-item" href="{% url 'ralthiring:employer_company_profile' %}"><i class="bi bi-building"></i>Company Profile</a></li><li><a class="dropdown-item" href="{% url 'ralthiring:employer_manage_jobs' %}"><i class="bi bi-list-check"></i>Manage Jobs</a></li>
