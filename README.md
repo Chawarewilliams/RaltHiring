@@ -1,4 +1,2 @@
 # RaltHiring
 # RaltHiring
-
-#milin code
