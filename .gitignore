@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 \venv 
 *__pycache__/
 
@@ -12,3 +13,7 @@ __pycache__/
 *.pyc
 .env
 *.sqlite3
+=======
+*venv
+*/__pycache__/
+>>>>>>> upstream/main
