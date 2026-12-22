@@ -1,2 +1,19 @@
+<<<<<<< HEAD
+\venv 
+*__pycache__/
+
+Ralt/media/
+__pycache__/
+*.pyc
+.env
+*.sqlite3
+
+Ralt/media/
+__pycache__/
+*.pyc
+.env
+*.sqlite3
+=======
 *venv
 */__pycache__/
+>>>>>>> upstream/main
