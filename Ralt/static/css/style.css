@@ -1,4 +1,4 @@
-
+﻿
 :root{
   --cb:#1a6bf0;--cb-dark:#0e52cc;--cb-light:#e8f0ff;--cb-navy:#0b1b3f;--cb-text:#1b2644;
   --cb-muted:#6b7a99;--cb-border:#e5ebf4;--cb-bg:#f5f8fd;--cb-orange:#f6a723;--cb-green:#1f9d57;
@@ -447,30 +447,3 @@ html.cb-motion .cb-reveal.is-visible{opacity:1;transform:none}
   .cb-bubble,.cb-bubble-layer,.cb-hero-bg,.cb-scroll-progress{display:none!important}
 }
 
-
-
-/* ---------- Auth API Validation & States ---------- */
-.cb-field-error {
-  color: #dc2626;
-  font-size: 12.5px;
-  font-weight: 500;
-  margin-top: 4px;
-  min-height: 0;
-}
-.form-control-cb.is-invalid,
-.form-select-cb.is-invalid {
-  border-color: #dc2626 !important;
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
-}
-.cb-email-hint {
-  font-size: 12.5px;
-  margin-top: 4px;
-  font-weight: 500;
-}
-.cb-email-hint.ok { color: #16a34a; }
-.cb-email-hint.bad { color: #dc2626; }
-.btn-cb[disabled] {
-  opacity: 0.72;
-  cursor: not-allowed;
-  transform: none;
-}
