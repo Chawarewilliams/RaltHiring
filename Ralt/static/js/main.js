@@ -25,7 +25,9 @@
   window.cbToast = toast;
 
   function showStep(form, n) {
-    form.querySelectorAll('.reg-step').forEach(function (s) {
+    var steps = form.querySelectorAll('.reg-step');
+    var total = steps.length;
+    steps.forEach(function (s) {
       s.classList.toggle('d-none', parseInt(s.getAttribute('data-step'), 10) !== n);
     });
     var stepper = form.parentElement.querySelector('.stepper');
@@ -35,7 +37,14 @@
         d.classList.toggle('done', i + 1 < n);
       });
     }
+    var prevBtn = form.querySelector('[data-action="reg-prev"]');
+    var nextBtn = form.querySelector('[data-action="reg-next"]');
+    var submitBtn = form.querySelector('[data-action="reg-submit"], button[type="submit"]');
+    if (prevBtn) prevBtn.classList.toggle('d-none', n <= 1);
+    if (nextBtn) nextBtn.classList.toggle('d-none', n >= total);
+    if (submitBtn) submitBtn.classList.toggle('d-none', n < total);
   }
+  window.cbShowRegStep = showStep;
 
   document.addEventListener('DOMContentLoaded', function () {
     // Close the mobile navbar after choosing a link
@@ -79,8 +88,11 @@
       if (role) {
         document.querySelectorAll('[data-action="login-role"]').forEach(function (b) { b.classList.remove('active'); });
         role.classList.add('active');
+        var roleVal = role.getAttribute('data-role') === 'employer' ? 'employer' : 'candidate';
         var label = document.querySelector('[data-role-label]');
-        if (label) label.textContent = role.getAttribute('data-role') === 'employer' ? 'Employer' : 'Candidate';
+        if (label) label.textContent = roleVal === 'employer' ? 'Employer' : 'Candidate';
+        var roleInput = document.getElementById('loginRoleInput');
+        if (roleInput) roleInput.value = roleVal;
         return;
       }
 
@@ -120,12 +132,21 @@
       }
     });
 
-    // Demo form handling
+    // Demo form handling (auth forms are handled by auth.js)
     document.addEventListener('submit', function (e) {
       var f = e.target.closest('form[data-form]');
       if (!f) return;
-      e.preventDefault();
       var kind = f.getAttribute('data-form');
+      if (
+        kind === 'login' ||
+        kind === 'register-candidate' ||
+        kind === 'register-employer' ||
+        kind === 'forgot' ||
+        kind === 'reset'
+      ) {
+        return;
+      }
+      e.preventDefault();
       if (kind === 'hero-search' || kind === 'advanced-search') {
         window.location.href = (window.CB_URLS && window.CB_URLS.jobs) || 'jobs.html';
         return;
@@ -137,9 +158,6 @@
         msg = 'Application submitted successfully!';
         if (applyModalEl && bootstrap.Modal.getInstance(applyModalEl)) bootstrap.Modal.getInstance(applyModalEl).hide();
       }
-      if (kind === 'login') msg = 'Welcome back! This is a static template — connect your backend to enable login.';
-      if (kind === 'register-candidate' || kind === 'register-employer') msg = 'Account created! This is a static template demo.';
-      if (kind === 'forgot' || kind === 'reset') msg = 'Password flow completed (demo).';
       toast(msg);
       if (kind === 'newsletter' || kind === 'contact') f.reset();
     });
@@ -161,8 +179,24 @@
       });
     }
 
+    if (window.bootstrap && window.bootstrap.Tooltip) {
+      document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+        new window.bootstrap.Tooltip(el);
+      });
+    }
+
     initCharts();
   });
+
+  function readJsonScript(id) {
+    var el = document.getElementById(id);
+    if (!el) return null;
+    try {
+      return JSON.parse(el.textContent || 'null');
+    } catch (e) {
+      return null;
+    }
+  }
 
   function initCharts() {
     if (!window.Chart) return;
@@ -192,20 +226,28 @@
       });
     }
     var empBar = document.getElementById('empBarChart');
-    if (empBar && !empBar.dataset.ready) {
+    var empBarData = readJsonScript('emp-bar-data');
+    if (empBar && !empBar.dataset.ready && empBarData && Array.isArray(empBarData.labels) && empBarData.labels.length) {
       empBar.dataset.ready = '1';
       new Chart(empBar, {
         type: 'bar',
-        data: { labels: ['Frontend Developer', 'Backend Engineer', 'Product Designer', 'Data Analyst'], datasets: [{ label: 'Applicants', data: [34, 22, 18, 12], backgroundColor: '#1a6bf0', borderRadius: 8, barThickness: 34 }] },
-        options: { plugins: { legend: { display: false } }, scales: { y: { grid: grid, beginAtZero: true }, x: { grid: { display: false } } } }
+        data: {
+          labels: empBarData.labels,
+          datasets: [{ label: 'Applicants', data: empBarData.counts || [], backgroundColor: '#1a6bf0', borderRadius: 8, barThickness: 34 }]
+        },
+        options: { plugins: { legend: { display: false } }, scales: { y: { grid: grid, beginAtZero: true, ticks: { precision: 0 } }, x: { grid: { display: false } } } }
       });
     }
     var empFunnel = document.getElementById('empFunnel');
-    if (empFunnel && !empFunnel.dataset.ready) {
+    var empFunnelData = readJsonScript('emp-funnel-data');
+    if (empFunnel && !empFunnel.dataset.ready && empFunnelData && Array.isArray(empFunnelData.counts)) {
       empFunnel.dataset.ready = '1';
       new Chart(empFunnel, {
         type: 'doughnut',
-        data: { labels: ['Applied', 'Shortlisted', 'Interview', 'Hired', 'Rejected'], datasets: [{ data: [18, 9, 5, 2, 4], backgroundColor: ['#1a6bf0', '#1f9d57', '#7c3aed', '#0e8a80', '#e5484d'], borderWidth: 0 }] },
+        data: {
+          labels: empFunnelData.labels || ['Applied', 'Shortlisted', 'Interview', 'Hired', 'Rejected'],
+          datasets: [{ data: empFunnelData.counts, backgroundColor: ['#1a6bf0', '#1f9d57', '#7c3aed', '#0e8a80', '#e5484d'], borderWidth: 0 }]
+        },
         options: { plugins: { legend: { position: 'bottom' } }, cutout: '62%' }
       });
     }

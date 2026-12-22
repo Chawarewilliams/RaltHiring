@@ -2,22 +2,108 @@
 {% block title %}Resume Management — RaltHiring{% endblock %}
 {% block body_page %}candidate-resume{% endblock %}
 {% block content %}
-<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4"><div><h4 class="fw-800 mb-1">Resume Management</h4><p class="text-muted-cb mb-0 small">Upload up to 5 resumes. Your primary resume is used for one-click applications.</p></div></div>
-  <div class="row g-3">
-    <div class="col-lg-7">
-      <div class="dash-card mb-3"><div class="head"><h5>Upload Resume</h5></div><div class="body">
-        <label class="dropzone d-block" id="dropzone"><input type="file" id="resumeInput" accept=".pdf,.doc,.docx" hidden=""><i class="bi bi-cloud-arrow-up fs-1 text-cb"></i><div class="fw-bold mt-2">Drag &amp; drop your resume here</div><div class="small text-muted-cb">or click to browse — PDF, DOC, DOCX up to 5 MB</div></label>
-        <div class="progress-cb mt-3 d-none" id="upProgress"><span style="width:0%"></span></div>
-      </div></div>
-      <div class="dash-card"><div class="head"><h5>My Resumes (2)</h5></div><div class="body">
-        <div class="resume-item mb-2"><div class="pdf-thumb"><i class="bi bi-file-earmark-pdf-fill"></i></div><div class="flex-grow-1 min-w-0"><div class="fw-600 text-truncate">Aarav_Sharma_Resume_2025.pdf</div><div class="small text-muted-cb">412 KB · Uploaded 10 May 2025</div></div><span class="tag-chip tag-remote">Primary</span><button class="btn-icon" style="width:36px;height:36px" data-action="preview-resume" data-id="r1"><i class="bi bi-eye"></i></button><button class="btn-icon" style="width:36px;height:36px;color:#d9383a" data-action="delete-resume" data-id="r1"><i class="bi bi-trash"></i></button></div><div class="resume-item mb-2"><div class="pdf-thumb"><i class="bi bi-file-earmark-pdf-fill"></i></div><div class="flex-grow-1 min-w-0"><div class="fw-600 text-truncate">Aarav_Sharma_Frontend_CV.pdf</div><div class="small text-muted-cb">298 KB · Uploaded 02 Apr 2025</div></div><button class="btn btn-cb-soft btn-xs" data-action="set-primary" data-id="r2">Set Primary</button><button class="btn-icon" style="width:36px;height:36px" data-action="preview-resume" data-id="r2"><i class="bi bi-eye"></i></button><button class="btn-icon" style="width:36px;height:36px;color:#d9383a" data-action="delete-resume" data-id="r2"><i class="bi bi-trash"></i></button></div>
-      </div></div>
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+  <div>
+    <h4 class="fw-800 mb-1">Resume Management</h4>
+    <p class="text-muted-cb mb-0 small">Upload one PDF, DOC, or DOCX resume (max 5 MB) for your job applications.</p>
+  </div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="dash-card mb-3">
+      <div class="head"><h5>Upload Resume</h5></div>
+      <div class="body">
+        <form method="post" action="{% url 'ralthiring:candidate_resume' %}" enctype="multipart/form-data" id="resumeUploadForm">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label">Resume Title <span class="text-muted-cb small">(optional)</span></label>
+            <input class="form-control form-control-cb" name="title" maxlength="100" value="{{ form.title.value|default:'' }}" placeholder="Defaults to the file name">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">File (PDF, DOC, DOCX · max 5 MB) <span class="req">*</span></label>
+            <input type="file" class="form-control form-control-cb" name="file" accept=".pdf,.doc,.docx" required>
+            <div class="small text-muted-cb mt-2">
+              <i class="bi bi-info-circle me-1"></i>Uploading a new resume will replace your current one.
+            </div>
+          </div>
+          <button type="submit" class="btn btn-cb btn-cb-sm" id="resumeUploadBtn">
+            <i class="bi bi-cloud-arrow-up me-1"></i>Upload Resume
+          </button>
+        </form>
+      </div>
     </div>
-    <div class="col-lg-5">
-      <div class="dash-card"><div class="head"><h5>Resume Tips</h5></div><div class="body small">
-        <div class="d-flex gap-2 mb-3"><i class="bi bi-check2-circle text-success"></i><span>Keep it to 1–2 pages with clear section headings.</span></div><div class="d-flex gap-2 mb-3"><i class="bi bi-graph-up text-success"></i><span>Quantify achievements — numbers beat adjectives.</span></div><div class="d-flex gap-2 mb-3"><i class="bi bi-key text-success"></i><span>Mirror keywords from the job description.</span></div><div class="d-flex gap-2 mb-3"><i class="bi bi-file-earmark-pdf text-success"></i><span>Save as PDF to preserve formatting.</span></div><div class="d-flex gap-2 mb-3"><i class="bi bi-envelope text-success"></i><span>Use a professional email address.</span></div>
-      </div></div>
-      <div class="dash-card mt-3"><div class="head"><h5>Resume Score</h5></div><div class="body text-center"><div class="match-ring mx-auto mb-2" style="--p:82;width:86px;height:86px;font-size:20px"><span style="width:70px;height:70px">82%</span></div><div class="fw-bold">Good — could be stronger</div><p class="small text-muted-cb mb-3">Add measurable achievements and 2–3 more skills to reach 90%+.</p><a href="{% url 'ralthiring:candidate_edit_profile' %}" class="btn btn-cb-soft btn-xs">Improve Profile</a></div></div>
+
+    <div class="dash-card">
+      <div class="head"><h5>My Resume</h5></div>
+      <div class="body">
+        {% if resume %}
+          <div class="resume-item">
+            <div class="pdf-thumb">
+              {% if resume.file_extension == 'doc' or resume.file_extension == 'docx' %}
+                <i class="bi bi-file-earmark-word-fill text-primary"></i>
+              {% else %}
+                <i class="bi bi-file-earmark-pdf-fill"></i>
+              {% endif %}
+            </div>
+            <div class="flex-grow-1 min-w-0">
+              <div class="fw-600 text-truncate">{{ resume.original_filename }}</div>
+              {% if resume.title and resume.title != resume.original_filename %}
+                <div class="small text-navy text-truncate">{{ resume.title }}</div>
+              {% endif %}
+              <div class="small text-muted-cb">{{ resume.file_size|filesizeformat }} · Uploaded {{ resume.created_at|date:"d M Y" }}</div>
+            </div>
+            <a class="btn-icon" style="width:36px;height:36px" href="{% url 'ralthiring:candidate_resume_download' %}" title="Download"><i class="bi bi-download"></i></a>
+            <form method="post" action="{% url 'ralthiring:candidate_resume_delete' %}" class="m-0" onsubmit="return confirm('Delete your resume? You will need to upload a new one before applying to jobs.');">
+              {% csrf_token %}
+              <button type="submit" class="btn-icon" style="width:36px;height:36px;color:#d9383a" title="Delete"><i class="bi bi-trash"></i></button>
+            </form>
+          </div>
+        {% else %}
+          <div class="text-center py-4">
+            <i class="bi bi-file-earmark-text fs-1 text-muted-cb d-block mb-2"></i>
+            <div class="fw-600 text-navy mb-1">No resume uploaded yet</div>
+            <p class="small text-muted-cb mb-0">Upload a PDF, DOC, or DOCX file above to complete your profile and apply for jobs.</p>
+          </div>
+        {% endif %}
+      </div>
     </div>
   </div>
+
+  <div class="col-lg-5">
+    <div class="dash-card">
+      <div class="head"><h5>Resume Tips</h5></div>
+      <div class="body small">
+        <div class="d-flex gap-2 mb-3"><i class="bi bi-check2-circle text-success"></i><span>Keep it to 1–2 pages with clear section headings.</span></div>
+        <div class="d-flex gap-2 mb-3"><i class="bi bi-graph-up text-success"></i><span>Quantify achievements — numbers beat adjectives.</span></div>
+        <div class="d-flex gap-2 mb-3"><i class="bi bi-key text-success"></i><span>Mirror keywords from the job description.</span></div>
+        <div class="d-flex gap-2 mb-3"><i class="bi bi-file-earmark-pdf text-success"></i><span>Save as PDF to preserve formatting.</span></div>
+      </div>
+    </div>
+    <div class="dash-card mt-3">
+      <div class="head"><h5>Profile Strength</h5></div>
+      <div class="body text-center">
+        <div class="match-ring mx-auto mb-2" style="--p:{{ candidate_profile_completion }};width:86px;height:86px;font-size:20px">
+          <span style="width:70px;height:70px">{{ candidate_profile_completion }}%</span>
+        </div>
+        <div class="fw-bold">{% if candidate_profile_completion >= 80 %}Strong Profile{% else %}Keep Going{% endif %}</div>
+        <p class="small text-muted-cb mb-3">A complete profile and up-to-date resume improve recruiter visibility.</p>
+        <a href="{% url 'ralthiring:candidate_edit_profile' %}" class="btn btn-cb-soft btn-xs">Edit Profile</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var form = document.getElementById('resumeUploadForm');
+  var btn = document.getElementById('resumeUploadBtn');
+  if (form && btn) {
+    form.addEventListener('submit', function () {
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Uploading...';
+    });
+  }
+});
+</script>
 {% endblock %}

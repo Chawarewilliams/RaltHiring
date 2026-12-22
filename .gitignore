@@ -1,19 +1,28 @@
-<<<<<<< HEAD
-\venv 
-*__pycache__/
-
-Ralt/media/
+# Python & Virtual Environments
+.venv/
+venv/
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment & Local DB
 .env
 *.sqlite3
+Ralt/db.sqlite3
 
+# Media & Collected Static
 Ralt/media/
-__pycache__/
-*.pyc
-.env
-*.sqlite3
-=======
-*venv
-*/__pycache__/
->>>>>>> upstream/main
+Ralt/staticfiles/
+logs/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+Ralt/RaltHiring/
+.claude/
