@@ -29,7 +29,8 @@
     <div id="authShell">
       <div class="auth-wrap">{% block content %}{% endblock %}</div>
     </div>
-    {% include "includes/toast.html" %} {% include "includes/scripts.html" %} {%
-    block extra_js %}{% endblock %}
+    {% include "includes/toast.html" %}
+    {% include "includes/scripts.html" %}
+    {% block extra_js %}{% endblock %}
   </body>
 </html>
